@@ -431,7 +431,7 @@ function mktHrs(m){
   if(SES[m]){const[z,w]=SES[m],d=(8-zOff(z))*60;return "Mon-Fri "+hm(w[0][0]+d)+"hrs - "+hm(w[w.length-1][1]+d)+"hrs"}
   if(m=="CRYPTO")return "Mon-Sun 0000hrs-2400hrs";
   if(m=="TW")return "Mon-Fri 0900hrs - 1330hrs";
-  if(m=="US"){const d=(8-nyOff())*60;return "Mon-Fri "+hm(570+d)+"hrs - "+hm(960+d)+"hrs"}
+  if(m=="US"){const d=(8-nyOff())*60;return "Mon-Fri "+hm(1260+d)+"hrs - "+hm(1200+d)+"hrs"}
   return "Mon-Fri 0900hrs - 1700hrs"}
 const mkl=k=>`<span class="mh${isTrading(k)?" mo":""}" title="Malaysia time (MYT)">(${mktHrs(k)})</span>`;
 /* exchange holidays (local exchange date). US is rule-based; other markets list fixed-date closures only (lunar/variable holidays are not included). */
@@ -460,6 +460,7 @@ function isHol(m,d){
   return false}
 function isTrading(m){
   if(m=="CRYPTO")return true;
+  if(m=="US"){const n=zNow("America/New_York"),w=n.wd,t=n.min;if(w=="Sat"||isHol("US",n.d))return false;if(w=="Sun")return t>=1260;if(w=="Fri")return t<1200;return t<1200||t>=1260}
   const z=SES[m]?SES[m][0]:m=="US"?"America/New_York":"Asia/Kuala_Lumpur",n=zNow(z);
   if(n.wd=="Sat"||n.wd=="Sun"||isHol(m,n.d))return false;
   const w=SES[m]?SES[m][1]:m=="US"?[[570,usHol(+n.d.slice(0,4)).E.has(n.d)?780:960]]:m=="SG"||m=="MYF"?[[540,1020]]:m=="TW"?[[540,810]]:[];
